@@ -1,0 +1,350 @@
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #FFFF00;
+    overflow: hidden;
+}
+
+.hero {
+    text-align: center;
+    padding: 20px;
+    background-color: #000000;
+    border: 04px solid #00F;
+    border-radius: 0;
+    position: relative;
+}
+
+/* Classic Pac-Man logo style header */
+.hero::before {
+    content: "PAC-MAN";
+    display: block;
+    font-size: 2.5rem;
+    color: #FFFF00;
+    text-shadow: 
+        2px 2px #FF0000,
+        -2px -2px #00FFFF,
+        2px -2px #FFB8FF,
+        -2px 2px #FFB852;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+/* Score display styles */
+h3 {
+    color: #FFFF00;
+    font-size: 1.2rem;
+    margin: 10px 0;
+    display: inline-block;
+    margin-right: 20px;
+    text-transform: uppercase;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+}
+
+#score, #lifes, #Time {
+    color: #FFFFFF;
+    margin-left: 5px;
+}
+
+/* Game grid styles */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    width: 560px;
+    height: 560px;
+    margin: 20px auto;
+    background-color: #000000;
+}
+
+/* Individual grid cell */
+.grid div {
+    width: 20px;
+    height: 20px;
+}
+.game-over {
+    width: 560px;
+    height: 560px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FFFF00;
+    font-size: 2rem;
+    text-transform: uppercase;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+}
+/* Game elements */
+.pac-dot {
+    background-color: #FFFF00;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    border: 8px solid #000000;
+}
+
+.wall {
+    background-color: #2121FF;
+    /* box-shadow: 0 0 5px #2121FF; */
+}
+
+.power-pellet {
+    background-color: #FFFF00;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: blink 0.4s infinite;
+}
+
+
+/* HTML: <div class="pacman"></div> */
+.pac-man {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: 
+      radial-gradient(circle at 35% 35%,#0000,70%,#0005) #fc0;
+    clip-path: polygon(0 0,100% 0,100% 25%,50% 50%,100% 75%,100% 100%,0 100%);
+    /* transition: rotate 0.2s ease-in-out; */
+    /* z-index: 1;  */
+    /* animation: eat 1s ease-in-out infinite; */
+}
+  
+/* Ghost styles with classic colors */
+.ghost {
+    border-radius: 10px 10px 2px 2px;
+    position: relative;
+}
+
+
+.ghost.blinky {
+    background-color: red;
+    
+}
+
+.ghost.pinky { 
+    background-color: #FFB8FF; /* Pinky's pink */
+}
+
+.ghost.inky { 
+    background-color: #00FFFF; /* Inky's cyan */
+}
+
+.ghost.clyde { 
+    background-color: #FFB852; /* Clyde's orange */
+    /* animation: flash 0.4s infinite; */
+}
+.ghost-lair {
+    background-color: black;
+}
+.ghost_dead {
+    background-color: cornflowerblue  !important;
+}
+
+.buttons {
+    padding: 10px;
+    background-color: transparent;
+    color: #2121FF;
+    border: 2px solid #2121FF;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    margin-bottom: 20px;
+    transition: all 0.3s ease-in-out;
+}
+.buttons:hover {
+    background-color: #2121FF;
+    color: #FFFFFF;
+}
+/* Animations */
+@keyframes eat {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 100% 50%);
+    }
+    50% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 0 0);
+    }
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 100% 50%);
+    }
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.6; }
+}
+
+@keyframes flash {
+    0%, 49% { background-color: #2121FF; }
+    50%, 100% { background-color: #FFFFFF; }
+}
+
+/* Info section styles */
+.info {
+    color: #FFFF00;
+    margin-top: 20px;
+    padding: 10px;
+    border: 2px solid #2121FF;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Ready! text style */
+.info::before {
+    content: "Ready!";
+    color: #FFFF00;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: blink 1s infinite;
+}
+.btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* *** pop up window ****  */
+#popup {
+    width: 500px;
+    height: 500px;
+    background-color: #1e1e1e;
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#popup button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+    color: #FFB852;
+    border: 1px solid #FFB852;
+
+}
+
+#popup button:hover {
+    background-color: #555;
+}
+.story_holder {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.story_holder img {
+    width: 90%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #FFB852;
+
+}
+.description {
+    color: #FFB852;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    width: 80%;
+    word-wrap: break-word;
+}
+.story_title {
+    margin-top: 10px;
+    font-weight: bold;
+}
+.controle_btns {
+    display: flex;
+    gap: 10px;
+}
+/* Responsive design */
+@media (max-width: 600px) {
+    #pattern {
+        width: 280px;
+        height: 280px;
+    }
+    .grid {
+        width: 280px;
+        height: 280px;
+    }
+    div .pac-dot {
+        width: 3px;
+        height: 3px;
+    border: 1px solid #000000;
+
+    }
+     .power-pellet {
+        width: 10px;
+        height: 10px;
+
+    }
+    .grid div {
+        width: 10px;
+        height: 10px;
+    }
+    
+    h3 {
+        font-size: 0.8rem;
+    }
+    
+    .hero::before {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 393px) {
+    #pattern {
+        width: 140px; /* Slightly smaller than screen width for padding/margins */
+        height: 140px;
+    }
+    .grid {
+        width: 140px; /* Slightly smaller than screen width for padding/margins */
+        height: 140px;
+    }
+
+    .grid div {
+        width: 5px;
+        height: 5px;
+    }
+    div .pac-dot {
+        width: 5px;
+        height: 5px;
+    }
+    .power-pellet {
+        width: 5px;
+        height: 5px;
+    } 
+
+    h3 {
+        font-size: 0.75rem; /* Scaled-down font size for smaller screen */
+    }
+
+    .hero::before {
+        font-size: 1.3rem; /* Adjust font size to maintain readability */
+    }
+
+    body {
+        padding: 10px; /* Ensure spacing for smaller screen */
+    }
+}
+

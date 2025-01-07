@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Pac-man</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./img/favicon-32x32.png" type="image/x-icon">
+  </head>
+  <body>
+
+    <div id="popup">
+      <div class="story_holder">
+        <p class="story_title">Pac-Man and the Magical Adventure</p>
+        <img id="story_img" src="" alt="pac_story">
+        <p id="description" class="description">In ancient times, there existed a magical book called <b>Shams Al-Ma'arif</b> that bestowed mysterious powers.</p>
+        <div class="controle_btns">
+          <button id="previous">Previous</button>
+          <button id="next">Next</button>
+          <button id="skip-button">Skip</button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="btn">
+      <button class="buttons" id="start-button">Start</button>
+      <button class="buttons" id="pause">Pause</button>
+    </div>
+
+    <div class="hero">
+      <audio src="https://vgmsite.com/soundtracks/pac-man-nes/gtxzzuoofa/02%20Intermission.mp3" id="win"></audio>
+      <audio src="https://vgmsite.com/soundtracks/pac-man-arcade/thxzkjkexo/01.%20Game%20Start.mp3" id="intro"></audio>
+      <audio id="eat-dots" src="https://eta.vgmtreasurechest.com/soundtracks/pac-man-game-sound-effects/knwtmadt/Chomp.mp3"></audio>
+      <audio id="death" src="https://eta.vgmtreasurechest.com/soundtracks/pac-man-game-sound-effects/yfkgsbwu/Death.mp3"></audio>
+      <audio id="prize" src="https://eta.vgmtreasurechest.com/soundtracks/pac-man-game-sound-effects/kfxtrstc/Fruit.mp3"></audio>
+      <div class="grid">
+        <img id="pattern" src="./img/pattern.webp" alt="">
+      </div>
+      <div class="info">
+        <h3>Score:<span id="score"></span></h3>
+        <h3>lifes: <span id="lifes">❤️</span></h3>
+        <h3>Time: <span id="Time"></span></h3>
+      </div>
+    </div>
+    <script type="module" src="./app/main.js"></script>
+  </body>
+</html>
