@@ -74,7 +74,7 @@ h3 {
     width: 20px;
     height: 20px;
 }
-.game-over {
+/* .game-over {
     width: 560px;
     height: 560px;
     display: flex;
@@ -84,7 +84,7 @@ h3 {
     font-size: 2rem;
     text-transform: uppercase;
     font-family: 'Press Start 2P', 'Courier New', monospace;
-}
+} */
 /* Game elements */
 .pac-dot {
     background-color: #FFFF00;

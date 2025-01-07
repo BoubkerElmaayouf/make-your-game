@@ -10,16 +10,16 @@ export function popupwin(currentIndex = 0) {
         "./img/pacman_reading_book.jpg",
         "./img/ghost_chaising_pac.jpg",
         "./img/pac_with_power.jpg",
-        // "./img/pac_wins.jpg",
-        // ".img/pac_looses.jpg",
+        "./img/pac_wins.jpg",
+        "./img/pac_looses.jpeg",
     ];
     let storyscript = [
         "In ancient times, there existed a magical book called Shams Al-Ma'arif that bestowed mysterious powers.",
         "Pac-Man finds the glowing book in a dark cave. When he touches it, a magical portal appears and pulls him inside.",
-        "Pac-Man arrives in a spooky world filled with angry ghosts. They chase him, he only have 3 lifes to kill them and return to his world.",
-        "Pac-Man fights the Ghosts With the Power Bullets there only 4 of them, if he collects 4 he returns in his world.",
-        // // "The book leads Pac-Man to a magical key. He crosses dangerous paths and avoids traps to reach it.",
-        // "Pac-Man uses the key to escape through the portal. Back in the cave, he places the book back and leaves, happy and safe."
+        "Pac-Man arrives in a spooky world filled with angry ghosts. They chase him, he only have 3 lifes to collect all the yellow dots to return to his world.",
+        "Pac-Man fights the Ghosts With the Power Bullets there only 4 of them, now you have only 3 of them",
+        "Pac-Man uses the key to escape through the portal. Back in the cave, he places the book back and leaves, happy and safe.",
+        "Thanks to you now im stuck here, until a real man come and help me."
     ];
     const popup = document.getElementById("popup");
     const nextButton = document.getElementById("next");
@@ -36,7 +36,7 @@ export function popupwin(currentIndex = 0) {
     }
 
     nextButton.addEventListener("click", () => {
-        if (currentIndex < imgsrc.length - 1 && currentIndex < storyscript.length - 1) {
+        if (currentIndex < imgsrc.length - 4 && currentIndex < storyscript.length - 4) {
             currentIndex++;
             updateUI();
         } else {

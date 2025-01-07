@@ -206,9 +206,9 @@ export function movePacMan() {
 function checkCollectibles(pacManRect) {
    
     const powerPellets = document.querySelectorAll(".power-pellet");
-let timeoutStarted = false; // Flag to track if timeout has started
+    let timeoutStarted = false; // Flag to track if timeout has started
 
-powerPellets.forEach((pellet) => {
+    powerPellets.forEach((pellet) => {
     const pelletRect = pellet.getBoundingClientRect();
     if (
         pacManRect.left < pelletRect.right &&
@@ -277,18 +277,21 @@ powerPellets.forEach((pellet) => {
         if (pacDots.length === 0 ) {
             const win = document.getElementById("win");
             win.play();
-End.value = true             
+           End.value = true             
         
             const gameOver = document.querySelectorAll(".grid > div");
             gameOver.forEach((cell) => {
                 cell.remove();
             });
+            popupwin(4)
+            const play = document.getElementById("next");
+            play.textContent = "play again";
+            document.getElementById("skip-button").style.display = "none";
+            document.getElementById("previous").style.display = "none";
         
-            const gameOverMessageContainer = document.querySelector(".grid");
-            let message = document.createElement("div");
-            message.classList.add("game-over");
-            message.textContent = "you win 🥳";
-            gameOverMessageContainer.appendChild(message);
+            play.addEventListener("click", () => {
+                document.location.reload();
+            });
         
             const pause = document.getElementById("pause");
             pause.style.display = "none";
@@ -350,11 +353,15 @@ function handleGameOver() {
         cell.remove();
     });
 
-    const gameOverMessageContainer = document.querySelector(".grid");
-    let message = document.createElement("div");
-    message.classList.add("game-over");
-    message.textContent = "Game Over";
-    gameOverMessageContainer.appendChild(message);
+    popupwin(5)
+    const play = document.getElementById("next");
+    play.textContent = "play again";
+    document.getElementById("skip-button").style.display = "none";
+    document.getElementById("previous").style.display = "none";
+
+    play.addEventListener("click", () => {
+        document.location.reload();
+    });
 
     const pause = document.getElementById("pause");
     pause.style.display = "none";
