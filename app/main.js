@@ -4,20 +4,20 @@ import { startGame } from './start_game.js'
 let isGameStarted = false;
 
 
-function popupwin() {
+export function popupwin(currentIndex = 0) {
     let imgsrc = [
         "./img/magic_book.jpg",
         "./img/pacman_reading_book.jpg",
         "./img/ghost_chaising_pac.jpg",
-        // "./img/pac_with_power.jpg",
+        "./img/pac_with_power.jpg",
         // "./img/pac_wins.jpg",
         // ".img/pac_looses.jpg",
     ];
     let storyscript = [
         "In ancient times, there existed a magical book called Shams Al-Ma'arif that bestowed mysterious powers.",
         "Pac-Man finds the glowing book in a dark cave. When he touches it, a magical portal appears and pulls him inside.",
-        "Pac-Man arrives in a spooky world filled with angry ghosts. They chase him, but he collects Power Bullets to make them flee.",
-        // "At a giant gate, Pac-Man fights the Ghost King. With the Power Bullets and the book, he wins and grabs the key.",
+        "Pac-Man arrives in a spooky world filled with angry ghosts. They chase him, he only have 3 lifes to kill them and return to his world.",
+        "Pac-Man fights the Ghosts With the Power Bullets there only 4 of them, if he collects 4 he returns in his world.",
         // // "The book leads Pac-Man to a magical key. He crosses dangerous paths and avoids traps to reach it.",
         // "Pac-Man uses the key to escape through the portal. Back in the cave, he places the book back and leaves, happy and safe."
     ];
@@ -27,7 +27,6 @@ function popupwin() {
     const story_description = document.getElementById("description");
     const Previous = document.getElementById("previous");
 
-    let currentIndex = 0;
 
     function updateUI() {
         story_img.src = imgsrc[currentIndex];

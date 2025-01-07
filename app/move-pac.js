@@ -4,8 +4,10 @@ import {
     resite,
     gameLoop,
     updatePositions,
-    End
+    End,
 } from './start_game.js'
+
+import {popupwin} from './main.js'
 
 import { animationId, animationIdg } from './start_game.js'
 
@@ -15,72 +17,74 @@ let pacManVelocity = { x: 0, y: 0 };
 let score = 0;
 export let ghost_dead = false;
 let nextDirection = { velocity: { x: 0, y: 0 }, rotation: 0 }; // Track queued direction
-
-let isPaused = false; // Updated variable naming for consistency
+export let Paused = { isMoving : true , isPaused :false } 
 const pause = document.getElementById("pause")
+function pausegame() {
+    pause.addEventListener("click", () => {
+        if (!Paused.isPaused) {
+            cancelAnimationFrame(animationIdg);
+            
+            cancelAnimationFrame(animationId);
+            Paused.isMoving = false; // Stop movement
+            Paused.isPaused = true; // Update state
+            pause.textContent = "Continue"; // Update button text
+            console.log("Game Paused");
+        } else {
+            Paused.isMoving = true; // Allow movement again
+            Paused.isPaused = false; // Update state
+            pause.textContent = "Pause";
+            requestAnimationFrame(updatePositions);
+            
+            requestAnimationFrame(gameLoop);
+            console.log("Game Resumed");
+        }
+    });
+}
+pausegame()
 
-pause.addEventListener("click", () => {
-    if (!isPaused) {
-        cancelAnimationFrame(animationIdg);
-
-        cancelAnimationFrame(animationId);
-        isMoving = false; // Stop movement
-        isPaused = true; // Update state
-        pause.textContent = "Continue"; // Update button text
-        console.log("Game Paused");
-    } else {
-        isMoving = true; // Allow movement again
-        isPaused = false; // Update state
-        pause.textContent = "Pause";
-        requestAnimationFrame(updatePositions);
-
-        requestAnimationFrame(gameLoop);
-        console.log("Game Resumed");
-    }
-});
 
 export function movePacMan() {
-
-    if (isPaused || !isMoving) {
-        return; // Stop movement if the game is paused or not moving
-    }
-
-    const walls = document.querySelectorAll(".wall");
-    const pacMan = document.querySelector(".pac-man");
-    const ghostLairs = document.querySelectorAll(".ghost-lair");
-    const ghosts = document.querySelectorAll(".ghost");
-
-    // Store current position
-    let currentPosition = { x: pacManPosition.x, y: pacManPosition.y };
-
-    // Helper function to check collisions
-    function GameOver() {
-        for (const ghost of ghosts) {
-            const ghostRect = ghost.getBoundingClientRect();
-            const pacManRect = pacMan.getBoundingClientRect();
-            if (
-                pacManRect.left < ghostRect.right &&
-                pacManRect.right > ghostRect.left &&
-                pacManRect.top < ghostRect.bottom &&
-                pacManRect.bottom > ghostRect.top
-            ) {
-                return true;
+    
+    if (Paused.isPaused || !Paused.isMoving) {
+            return; // Stop movement if the game is paused or not moving
+        }
+        
+        const walls = document.querySelectorAll(".wall");
+        const pacMan = document.querySelector(".pac-man");
+        const ghostLairs = document.querySelectorAll(".ghost-lair");
+        const ghosts = document.querySelectorAll(".ghost");
+        
+        // Store current position
+        let currentPosition = { x: pacManPosition.x, y: pacManPosition.y };
+        
+        // Helper function to check collisions
+        function GameOver() {
+            for (const ghost of ghosts) {
+                const ghostRect = ghost.getBoundingClientRect();
+                const pacManRect = pacMan.getBoundingClientRect();
+                if (
+                    pacManRect.left < ghostRect.right &&
+                    pacManRect.right > ghostRect.left &&
+                    pacManRect.top < ghostRect.bottom &&
+                    pacManRect.bottom > ghostRect.top
+                ) {
+                    return true;
+                }
             }
+            return false;
         }
-        return false;
-    }
-    // Temporarily move
-    function checkCollision(position) {
-        // Temporarily move Pac-Man to test collision
-        if (!pacMan) {
-            return
-        }
-        pacMan.style.transform = `translate(${position.x}px, ${position.y}px) rotate(${pacManRotation}deg)`;
+        // Temporarily move
+        function checkCollision(position) {
+            // Temporarily move Pac-Man to test collision
+            if (!pacMan) {
+                return
+            }
+            pacMan.style.transform = `translate(${position.x}px, ${position.y}px) rotate(${pacManRotation}deg)`;
         const pacManRect = pacMan.getBoundingClientRect();
-
+        
         // Reset position
         pacMan.style.transform = `translate(${currentPosition.x}px, ${currentPosition.y}px) rotate(${pacManRotation}deg)`;
-
+        
         // Check ghost lair collision
         for (const ghostLair of ghostLairs) {
             const ghostLairRect = ghostLair.getBoundingClientRect();
@@ -202,34 +206,70 @@ export function movePacMan() {
 function checkCollectibles(pacManRect) {
    
     const powerPellets = document.querySelectorAll(".power-pellet");
-    powerPellets.forEach((pellet) => {
-        const pelletRect = pellet.getBoundingClientRect();
-        if (
-            pacManRect.left < pelletRect.right &&
-            pacManRect.right > pelletRect.left &&
-            pacManRect.top < pelletRect.bottom &&
-            pacManRect.bottom > pelletRect.top
-        ) {
-            ghost_dead = true;
-            const ghosts = document.querySelectorAll(".ghost");
-            let ghost_afraid = setTimeout(() => {
-                ghosts.forEach((ghost) => {
-                    ghost.classList.remove("ghost_dead");
-                })
-                ghost_dead = false;
-            }, 10000);
-            ghosts.forEach((ghost) => {
-                ghost.classList.add("ghost_dead");
+let timeoutStarted = false; // Flag to track if timeout has started
 
-            })
-            // Collect power-pellet
-            pellet.classList.remove("power-pellet");
-            const prize = document.getElementById("prize");
-            prize.play();
-            score += 50;
-            scoreDisplay.textContent = score;
+powerPellets.forEach((pellet) => {
+    const pelletRect = pellet.getBoundingClientRect();
+    if (
+        pacManRect.left < pelletRect.right &&
+        pacManRect.right > pelletRect.left &&
+        pacManRect.top < pelletRect.bottom &&
+        pacManRect.bottom > pelletRect.top
+    ) {
+        ghost_dead = true;
+        const ghosts = document.querySelectorAll(".ghost");
+        ghosts.forEach((ghost) => {
+            ghost.classList.add("ghost_dead");
+        });
+        if(powerPellets.length == 3 || powerPellets.length == 2 || powerPellets.length == 1) { {
+             setTimeout(() => {
+                    ghosts.forEach((ghost) => {
+                        ghost.classList.remove("ghost_dead");
+                    });
+                    ghost_dead = false;
+                }, 10000);
+            }
         }
-    })
+        // Collect power-pellet
+        pellet.classList.remove("power-pellet");
+        const prize = document.getElementById("prize");
+        prize.play();
+
+        if (powerPellets.length == 4) {
+            popupwin(3);
+            cancelAnimationFrame(animationIdg);
+            Paused.isMoving = false; // Stop movement
+            End.value = true
+        }
+
+        const play = document.getElementById("next");
+        play.textContent = "Continue";
+        document.getElementById("skip-button").style.display = "none";
+        document.getElementById("previous").style.display = "none";
+
+        play.addEventListener("click", () => {
+
+            if (!timeoutStarted) {
+                timeoutStarted = true;
+                setTimeout(() => {
+                    ghosts.forEach((ghost) => {
+                        ghost.classList.remove("ghost_dead");
+                    });
+                    ghost_dead = false;
+                }, 10000);
+            }
+            // Allow movement after clicking "Continue"
+            Paused.isMoving = true;
+            requestAnimationFrame(updatePositions);
+            End.value = false
+
+        });
+
+        score += 50;
+        scoreDisplay.textContent = score;
+        console.log(powerPellets.length);
+    }
+});
 
 
     let pacDots = document.querySelectorAll(".pac-dot");
@@ -274,11 +314,11 @@ End.value = true
     }
 }
 
-let isMoving = true
 
 document.addEventListener("keydown", (e) => {
     switch (e.key) {
         case "ArrowUp":
+            
 
             queueDirection({ x: 0, y: -2 }, -90);
             break;

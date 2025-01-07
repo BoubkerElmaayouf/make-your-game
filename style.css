@@ -218,8 +218,8 @@ h3 {
 
 /* *** pop up window ****  */
 #popup {
-    width: 500px;
-    height: 500px;
+    width: 560px;
+    height: 560px;
     background-color: #1e1e1e;
     position: fixed;
     z-index: 10;
