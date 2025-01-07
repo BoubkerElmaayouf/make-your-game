@@ -260,7 +260,6 @@ h3 {
     margin-top: 10px;
     margin-bottom: 10px;
     border: 2px solid #FFB852;
-
 }
 .description {
     color: #FFB852;
@@ -272,6 +271,7 @@ h3 {
 .story_title {
     margin-top: 10px;
     font-weight: bold;
+    text-align: center;
 }
 .controle_btns {
     display: flex;
@@ -279,6 +279,23 @@ h3 {
 }
 /* Responsive design */
 @media (max-width: 600px) {
+    .description {
+        font-size: 12px;
+        word-wrap: break-word;
+    }
+    #popup button {
+        margin-top: 5px;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    .story_holder img {
+        height: 50%;
+        width: 50%;
+    }
+    #popup {
+        width: 280px;
+        height: 280px;
+    }
     #pattern {
         width: 280px;
         height: 280px;
@@ -313,8 +330,30 @@ h3 {
 }
 
 @media (max-width: 393px) {
-    #pattern {
+    .story_title {
+        margin-top: 0;
+        font-weight: bold;
+        font-size: 8px;
+    }
+    .description {
+        font-size: 6px;
+        word-wrap: break-word;
+    }
+    #popup button {
+        margin-top: 5px;
+        padding: 2px 5px;
+        font-size: 8px;
+    }
+    .story_holder img {
+        height: 25%;
+        width: 25%;
+    }
+    #popup {
         width: 140px; /* Slightly smaller than screen width for padding/margins */
+        height: 140px;
+    }
+    #pattern {
+        width: 140px;
         height: 140px;
     }
     .grid {

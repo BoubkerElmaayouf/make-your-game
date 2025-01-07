@@ -12,7 +12,7 @@ export function popupwin(currentIndex = 0) {
         "./img/pac_with_power.jpg",
         "./img/pac_wins.jpg",
         "./img/pac_looses.jpeg",
-    ];
+    ]
     let storyscript = [
         "In ancient times, there existed a magical book called Shams Al-Ma'arif that bestowed mysterious powers.",
         "Pac-Man finds the glowing book in a dark cave. When he touches it, a magical portal appears and pulls him inside.",
@@ -20,7 +20,7 @@ export function popupwin(currentIndex = 0) {
         "Pac-Man fights the Ghosts With the Power Bullets there only 4 of them, now you have only 3 of them",
         "Pac-Man uses the key to escape through the portal. Back in the cave, he places the book back and leaves, happy and safe.",
         "Thanks to you now im stuck here, until a real man come and help me."
-    ];
+    ]
     const popup = document.getElementById("popup");
     const nextButton = document.getElementById("next");
     const story_img = document.getElementById("story_img");
@@ -42,14 +42,14 @@ export function popupwin(currentIndex = 0) {
         } else {
             popup.style.display = "none";
         }
-    });
+    })
 
     Previous.addEventListener("click", () => {
         if (currentIndex > 0) {
             currentIndex--;
             updateUI();
         }
-    });
+    })
 
     popup.style.display = "block";
     updateUI();
@@ -57,7 +57,7 @@ export function popupwin(currentIndex = 0) {
     const skipButton = document.getElementById("skip-button");
     skipButton.addEventListener("click", () => {
         popup.style.display = "none";
-    });
+    })
 }
 
 
