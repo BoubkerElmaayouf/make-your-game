@@ -1,5 +1,5 @@
 import { createGrid } from './create_grid.js'
-import { startGame } from './start_game.js'
+import { startGame , times } from './start_game.js'
 
 let isGameStarted = false;
 
@@ -76,6 +76,8 @@ function Pac_Man() {
 
     }
     startButton.addEventListener("click", () => {
+        times.start = new Date()
+        
 
         if (!isGameStarted) {
             popup.style.display = "none";

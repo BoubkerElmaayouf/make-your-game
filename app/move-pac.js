@@ -5,12 +5,13 @@ import {
     gameLoop,
     updatePositions,
     End,
+    times
 } from './start_game.js'
 
 import {popupwin} from './main.js'
 
 import { animationId, animationIdg } from './start_game.js'
-
+let ghosttime = null
 let pacManRotation = 0;
 let pacManPosition = { x: 0, y: 0 };
 let pacManVelocity = { x: 0, y: 0 };
@@ -22,6 +23,8 @@ const pause = document.getElementById("pause")
 function pausegame() {
     pause.addEventListener("click", () => {
         if (!Paused.isPaused) {
+            times.before = times.elapsed
+
             cancelAnimationFrame(animationIdg);
             
             cancelAnimationFrame(animationId);
@@ -30,6 +33,7 @@ function pausegame() {
             pause.textContent = "Continue"; // Update button text
             console.log("Game Paused");
         } else {
+            times.start =  new Date()
             Paused.isMoving = true; // Allow movement again
             Paused.isPaused = false; // Update state
             pause.textContent = "Pause";
@@ -53,6 +57,7 @@ export function movePacMan() {
         const pacMan = document.querySelector(".pac-man");
         const ghostLairs = document.querySelectorAll(".ghost-lair");
         const ghosts = document.querySelectorAll(".ghost");
+
         
         // Store current position
         let currentPosition = { x: pacManPosition.x, y: pacManPosition.y };
@@ -206,7 +211,6 @@ export function movePacMan() {
 function checkCollectibles(pacManRect) {
    
     const powerPellets = document.querySelectorAll(".power-pellet");
-    let timeoutStarted = false; // Flag to track if timeout has started
 
     powerPellets.forEach((pellet) => {
     const pelletRect = pellet.getBoundingClientRect();
@@ -221,8 +225,12 @@ function checkCollectibles(pacManRect) {
         ghosts.forEach((ghost) => {
             ghost.classList.add("ghost_dead");
         });
-        if(powerPellets.length == 3 || powerPellets.length == 2 || powerPellets.length == 1) { {
-             setTimeout(() => {
+        if(powerPellets.length === 3 || powerPellets.length === 2 || powerPellets.length === 1) { {
+            if (ghosttime) { 
+
+                clearTimeout(ghosttime)
+            }
+             ghosttime = setTimeout(() => {
                     ghosts.forEach((ghost) => {
                         ghost.classList.remove("ghost_dead");
                     });
@@ -235,7 +243,7 @@ function checkCollectibles(pacManRect) {
         const prize = document.getElementById("prize");
         prize.play();
 
-        if (powerPellets.length == 4) {
+        if (powerPellets.length === 4) {
             popupwin(3);
             cancelAnimationFrame(animationIdg);
             Paused.isMoving = false; // Stop movement
@@ -249,15 +257,15 @@ function checkCollectibles(pacManRect) {
 
         play.addEventListener("click", () => {
 
-            if (!timeoutStarted) {
-                timeoutStarted = true;
-                setTimeout(() => {
+
+
+                ghosttime = setTimeout(() => {
                     ghosts.forEach((ghost) => {
                         ghost.classList.remove("ghost_dead");
                     });
                     ghost_dead = false;
                 }, 10000);
-            }
+
             // Allow movement after clicking "Continue"
             Paused.isMoving = true;
             requestAnimationFrame(updatePositions);

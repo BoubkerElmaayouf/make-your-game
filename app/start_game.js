@@ -3,7 +3,7 @@ import {
     ghost_dead,
 } from "./move-pac.js";
 
-let startTime = Date.now();
+export let times = {start: null  , elapsed : null  , before: 0   } 
 export const scoreDisplay = document.getElementById("score");
 export const lifesDisplay = document.getElementById("lifes");
 export const timeDisplay = document.getElementById("Time");
@@ -30,7 +30,7 @@ export function gameLoop() {
         if (!End.value) {
             updateTime();
         }
-          animationId = requestAnimationFrame(gameLoop);
+        animationId = requestAnimationFrame(gameLoop);
 }
 
 export function startGame() {
@@ -47,8 +47,8 @@ export function startGame() {
 }
 
 export function updateTime() {
-        let elapsedTime = Math.floor((Date.now() - startTime) / 1000);
-        timeDisplay.textContent = elapsedTime;
+        times.elapsed = Math.floor((Date.now() - times.start) / 1000) + times.before;
+        timeDisplay.textContent = times.elapsed;
 }
 
 function getRandomMove(previousMove) {
