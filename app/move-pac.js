@@ -225,11 +225,14 @@ function checkCollectibles(pacManRect) {
         ghosts.forEach((ghost) => {
             ghost.classList.add("ghost_dead");
         });
+        const pause = document.getElementById("pause")
+        pause.style.display = "none";
+
         if(powerPellets.length === 3 || powerPellets.length === 2 || powerPellets.length === 1) { {
             if (ghosttime) { 
-
                 clearTimeout(ghosttime)
             }
+            pause.style.display = "block";
              ghosttime = setTimeout(() => {
                     ghosts.forEach((ghost) => {
                         ghost.classList.remove("ghost_dead");
@@ -239,8 +242,6 @@ function checkCollectibles(pacManRect) {
             }
         }
         // Collect power-pellet
-    const pause = document.getElementById("pause");
-        pause.style.display = "none";
         pellet.classList.remove("power-pellet");
         const prize = document.getElementById("prize");
         prize.play();
